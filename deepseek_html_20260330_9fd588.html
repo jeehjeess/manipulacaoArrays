@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Arrays em JavaScript - Métodos e Sintaxe</title>
+    <style>
+        /* Reset e estilos gerais para um visual profissional e limpo */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            color: #1e2a3a;
+            line-height: 1.5;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-radius: 24px;
+            padding: 30px 40px;
+        }
+
+        /* Estilos de cabeçalho */
+        h1 {
+            font-size: 2.2rem;
+            border-left: 8px solid #0f5b7a;
+            padding-left: 20px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #0c4a6e;
+        }
+
+        .subhead {
+            color: #2c5f7a;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #dce5ec;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #0f5b7a;
+            background: #f0f7fc;
+            display: inline-block;
+            padding: 0 12px 0 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+            color: #1e4a6b;
+            border-bottom: 2px solid #cbdbe2;
+            padding-bottom: 6px;
+        }
+
+        .method-card {
+            background: #f9fbfd;
+            border-left: 6px solid #2c8cbb;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            border-radius: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            transition: all 0.1s ease;
+        }
+
+        .method-name {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1.3rem;
+            background: #e9f0f5;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #0a4b6e;
+            margin-bottom: 14px;
+        }
+
+        .syntax {
+            background-color: #1e2f3c;
+            color: #e2f0fa;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 12px 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .example {
+            background: #ffffff;
+            border: 1px solid #cfe1ec;
+            padding: 12px 18px;
+            border-radius: 14px;
+            margin-top: 12px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #1f5e3a;
+        }
+
+        .example strong {
+            color: #0c3b5e;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: #d4e3ed;
+            color: #0f4c6b;
+            font-size: 0.75rem;
+            border-radius: 30px;
+            padding: 2px 10px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        hr {
+            margin: 30px 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdbe2, transparent);
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6a7e91;
+            border-top: 1px solid #dce5ec;
+            padding-top: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 15px;
+                max-width: 100%;
+            }
+            .method-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .syntax, .example {
+                background: #f4f4f4;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📚 Arrays em JavaScript</h1>
+    <div class="subhead">Métodos essenciais: sintaxe, exemplos práticos e explicações — baseado no material da Profª. Jéssica Di Domênico</div>
+
+    <!-- INTRODUÇÃO -->
+    <p style="margin-bottom: 20px; font-size: 1.05rem;">Um <strong>array</strong> (vetor) é uma estrutura que armazena uma coleção ordenada de elementos. Cada elemento é acessado por um índice numérico (começando em 0). Os métodos abaixo são ferramentas fundamentais para manipular arrays de forma eficiente.</p>
+
+    <!-- MÉTODO 1: PUSH -->
+    <h2>➕ 1. push()</h2>
+    <div class="method-card">
+        <div class="method-name">.push(elemento1, elemento2, ...)</div>
+        <p><strong>🔍 Explicação:</strong> Adiciona um ou mais elementos ao <strong>final</strong> do array. Modifica o array original e retorna o novo comprimento (length).</p>
+        <div class="syntax">
+            array.push("valor1", "valor2");
+        </div>
+        <div class="example">
+            <strong>📌 Exemplo prático:</strong> <br>
+            let convidados = ["Ana", "João"];<br>
+            let novoTamanho = convidados.push("Carlos", "Marina");<br>
+            console.log(convidados);   // ["Ana", "João", "Carlos", "Marina"]<br>
+            console.log(novoTamanho);  // 4
+        </div>
+    </div>
+
+    <!-- MÉTODO 2: UNSHIFT -->
+    <h2>🏁 2. unshift()</h2>
+    <div class="method-card">
+        <div class="method-name">.unshift(elemento1, elemento2, ...)</div>
+        <p><strong>🔍 Explicação:</strong> Adiciona um ou mais elementos ao <strong>início</strong> do array. Desloca os índices existentes. Retorna o novo length.</p>
+        <div class="syntax">
+            array.unshift("novoPrimeiro");
+        </div>
+        <div class="example">
+            <strong>📌 Exemplo prático:</strong> <br>
+            let filmes = ["Interestelar", "Matrix"];<br>
+            filmes.unshift("Inception");<br>
+            console.log(filmes); // ["Inception", "Interestelar", "Matrix"]
+        </div>
+    </div>
+
+    <!-- MÉTODO 3: POP -->
+    <h2>❌ 3. pop()</h2>
+    <div class="method-card">
+        <div class="method-name">.pop()</div>
+        <p><strong>🔍 Explicação:</strong> Remove o <strong>último</strong> elemento do array e o retorna. Modifica o array original, diminuindo seu tamanho.</p>
+        <div class="syntax">
+            let elementoRemovido = array.pop();
+        </div>
+        <div class="example">
+            <strong>📌 Exemplo prático:</strong> <br>
+            let tarefas = ["Estudar", "Comer", "Dormir"];<br>
+            let ultima = tarefas.pop();<br>
+            console.log(ultima);     // "Dormir"<br>
+            console.log(tarefas);    // ["Estudar", "Comer"]
+        </div>
+    </div>
+
+    <!-- MÉTODO 4: SHIFT -->
+    <h2>🚪 4. shift()</h2>
+    <div class="method-card">
+        <div class="method-name">.shift()</div>
+        <p><strong>🔍 Explicação:</strong> Remove o <strong>primeiro</strong> elemento do array e o retorna. Reordena os índices dos elementos restantes.</p>
+        <div class="syntax">
+            let primeiroRemovido = array.shift();
+        </div>
+        <div class="example">
+            <strong>📌 Exemplo prático:</strong> <br>
+            let cores = ["vermelho", "azul", "verde"];<br>
+            let corRemovida = cores.shift();<br>
+            console.log(corRemovida); // "vermelho"<br>
+            console.log(cores);       // ["azul", "verde"]
+        </div>
+    </div>
+
+    <!-- MÉTODO 5: INDEXOF -->
+    <h2>🔎 5. indexOf()</h2>
+    <div class="method-card">
+        <div class="method-name">.indexOf(elementoBuscado, [inicio])</div>
+        <p><strong>🔍 Explicação:</strong> Retorna o <strong>primeiro índice</strong> em que o elemento aparece. Se não encontrar, retorna -1. Busca estrita (===).</p>
+        <div class="syntax">
+            let indice = array.indexOf("valor");
+        </div>
+        <div class="example">
+            <strong>📌 Exemplo prático:</strong> <br>
+            let animes = ["Naruto", "One Piece", "Dragon Ball"];<br>
+            let posicao = animes.indexOf("One Piece");<br>
+            console.log(posicao);  // 1<br>
+            console.log(animes.indexOf("Jujutsu")); // -1
+        </div>
+    </div>
+
+    <!-- MÉTODO 6: SPLICE (Remover, Adicionar, Substituir) -->
+    <h2>✂️ 6. splice() - Poderoso</h2>
+    <div class="method-card">
+        <div class="method-name">.splice(início, quantidadeRemover, itensAdicionar...)</div>
+        <p><strong>🔍 Explicação:</strong> Altera o conteúdo de um array, podendo remover, substituir ou adicionar elementos em qualquer posição. Retorna um array com os elementos removidos.</p>
+        
+        <div style="margin-top: 12px;"><span class="badge">Remover</span></div>
+        <div class="syntax">array.splice(indice, 1); // remove 1 elemento a partir do índice</div>
+        <div class="example">
+            let frutas = ["maçã", "banana", "laranja", "uva"];<br>
+            frutas.splice(2, 1);  // remove "laranja"<br>
+            console.log(frutas);   // ["maçã", "banana", "uva"]
+        </div>
+
+        <div style="margin-top: 20px;"><span class="badge">Adicionar</span></div>
+        <div class="syntax">array.splice(posição, 0, "novoItem");</div>
+        <div class="example">
+            let lista = ["A", "C"];<br>
+            lista.splice(1, 0, "B");  // adiciona "B" no índice 1<br>
+            console.log(lista);  // ["A", "B", "C"]
+        </div>
+
+        <div style="margin-top: 20px;"><span class="badge">Substituir</span></div>
+        <div class="syntax">array.splice(indice, 1, "novoValor");</div>
+        <div class="example">
+            let nomes = ["João", "Maria", "Pedro"];<br>
+            nomes.splice(1, 1, "Ana");  // remove "Maria" e insere "Ana"<br>
+            console.log(nomes);  // ["João", "Ana", "Pedro"]
+        </div>
+    </div>
+
+    <!-- MÉTODO 7: SLICE (cópia) -->
+    <h2>📑 7. slice()</h2>
+    <div class="method-card">
+        <div class="method-name">.slice([início], [fim])</div>
+        <p><strong>🔍 Explicação:</strong> Retorna um <strong>novo array</strong> contendo uma cópia de parte do array original (do início ao fim, sem incluir o fim). Não modifica o array original.</p>
+        <div class="syntax">
+            let copia = array.slice();        // clona todo array <br>
+            let parte = array.slice(1, 3);    // índices 1 e 2
+        </div>
+        <div class="example">
+            <strong>📌 Exemplo prático:</strong> <br>
+            let originais = [10, 20, 30, 40, 50];<br>
+            let copiaCompleta = originais.slice();<br>
+            let fatia = originais.slice(1, 4);  // [20, 30, 40]<br>
+            console.log(copiaCompleta); // [10,20,30,40,50] <br>
+            console.log(fatia);
+        </div>
+    </div>
+
+    <!-- MÉTODO 8: JOIN -->
+    <h2>🔗 8. join()</h2>
+    <div class="method-card">
+        <div class="method-name">.join(separador)</div>
+        <p><strong>🔍 Explicação:</strong> Junta todos os elementos do array em uma <strong>string</strong>, utilizando o separador especificado. Se omitido, usa vírgula.</p>
+        <div class="syntax">
+            let texto = array.join(" - ");
+        </div>
+        <div class="example">
+            let palavras = ["JavaScript", "Arrays", "Métodos"];<br>
+            let frase = palavras.join(" | ");<br>
+            console.log(frase); // "JavaScript | Arrays | Métodos"<br>
+            console.log(palavras.join()); // "JavaScript,Arrays,Métodos"
+        </div>
+    </div>
+
+    <!-- MÉTODO 9: forEach (iteração) -->
+    <h2>🔄 9. forEach()</h2>
+    <div class="method-card">
+        <div class="method-name">.forEach(callback(item, indice, array))</div>
+        <p><strong>🔍 Explicação:</strong> Executa uma função fornecida uma vez para cada elemento do array. Ideal para percorrer e executar ações sem retornar um novo array.</p>
+        <div class="syntax">
+            array.forEach(function(elemento, indice) {<br>
+                &nbsp;&nbsp;console.log(indice + ": " + elemento);<br>
+            });
+        </div>
+        <div class="example">
+            let series = ["Stranger Things", "The Crown", "Dark"];<br>
+            series.forEach((item, pos) => {<br>
+                &nbsp;&nbsp;console.log(`${pos} → ${item}`);<br>
+            });<br>
+            // 0 → Stranger Things<br>
+            // 1 → The Crown<br>
+            // 2 → Dark
+        </div>
+    </div>
+
+    <!-- EXTRA: for...of e for...in (mencionados nos slides) -->
+    <h2>♻️ 10. Percorrendo com for...of e for...in</h2>
+    <div class="method-card">
+        <div class="method-name">for...of (valores) | for...in (índices)</div>
+        <p><strong>🔍 Explicação:</strong> Estruturas modernas para iteração. <code>for...of</code> itera sobre os <strong>valores</strong>; <code>for...in</code> itera sobre as <strong>chaves/índices</strong> (não recomendado para arrays em situações críticas sem filtro).</p>
+        <div class="syntax">
+            // for...of - valores<br>
+            for (let valor of array) { console.log(valor); }<br><br>
+            // for...in - índices<br>
+            for (let idx in array) { console.log(array[idx]); }
+        </div>
+        <div class="example">
+            let letras = ["A", "B", "C"];<br>
+            console.log("com for...of:");<br>
+            for(let v of letras) console.log(v);  // A B C<br>
+            console.log("com for...in:");<br>
+            for(let i in letras) console.log(i, letras[i]); // 0 A / 1 B / 2 C
+        </div>
+    </div>
+
+    <!-- RESUMO E SISTEMA DE CONVIDADOS (DESAFIO FINAL) -->
+    <h2>🎯 Desafio Final - Sistema Lista de Convidados</h2>
+    <div class="method-card" style="background: #eef4fc;">
+        <p><strong>💡 Proposta prática:</strong> Um menu interativo no navegador usando <code>prompt()</code>, <code>do...while</code> e métodos aprendidos: <strong>push, indexOf, splice, join</strong>. O sistema gerencia convidados, com opções de adicionar, buscar, remover, listar e sair.</p>
+        <div class="example" style="background:#1e2a36; color:#d4eaff;">
+            <strong>📜 Exemplo de estrutura (código JS):</strong> <br>
+            function listaConvidados() {<br>
+            &nbsp;&nbsp; let convidados = [];<br>
+            &nbsp;&nbsp; let opcao;<br>
+            &nbsp;&nbsp; do {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp; opcao = prompt("Menu:\n1 - Adicionar convidado\n2 - Buscar convidado\n3 - Remover convidado\n4 - Listar convidados\n0 - Sair");<br>
+            &nbsp;&nbsp;&nbsp;&nbsp; switch(opcao) {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case "1": let nome = prompt("Nome:"); convidados.push(nome); alert("Adicionado!"); break;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case "2": let busca = prompt("Buscar:"); let idx = convidados.indexOf(busca); if(idx!=-1) alert(`Encontrado no índice ${idx}`); else alert("Não encontrado"); break;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case "3": let remover = prompt("Nome a remover:"); let pos = convidados.indexOf(remover); if(pos!==-1){ convidados.splice(pos,1); alert("Removido"); } else alert("Não existe"); break;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case "4": alert(convidados.join(", ") || "Lista vazia"); break;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case "0": alert("Saindo..."); break;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; default: alert("Opção inválida"); <br>
+            &nbsp;&nbsp;&nbsp;&nbsp; }<br>
+            &nbsp;&nbsp; } while(opcao !== "0"); <br>
+            }<br>
+            listaConvidados();
+        </div>
+        <p>✅ O desafio utiliza: <strong>push</strong> (adicionar), <strong>indexOf</strong> (buscar), <strong>splice</strong> (remover por nome), <strong>join</strong> (listar formatado), <strong>do...while</strong> e <strong>switch</strong>.</p>
+    </div>
+
+    <!-- MÉTODOS ADICIONAIS DO SLIDE: length e dicas -->
+    <h2>📏 Propriedade .length</h2>
+    <div class="method-card">
+        <div class="method-name">array.length</div>
+        <p><strong>🔍 Explicação:</strong> Retorna a quantidade de elementos do array. Não é um método, mas uma propriedade. Pode ser usada para obter último índice: <code>array[array.length-1]</code>.</p>
+        <div class="example">
+            let frutas = ["maçã", "pera", "uva"];<br>
+            console.log(frutas.length);  // 3<br>
+            console.log(frutas[frutas.length - 1]);  // "uva"
+        </div>
+    </div>
+
+    <!-- TABELA RESUMO RÁPIDO -->
+    <h2>📌 Resumo Rápido - Métodos Essenciais</h2>
+    <div style="overflow-x: auto; margin: 30px 0;">
+        <table style="width:100%; border-collapse: collapse; background: #fff; border-radius: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <thead style="background: #1c5d7a; color: white;">
+                <tr><th style="padding: 10px; text-align: left;">Método</th><th style="padding: 10px; text-align: left;">O que faz</th><th style="padding: 10px; text-align: left;">Modifica original?</th></tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>push()</code></td><td>Adiciona ao final</td><td>✅ Sim</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>unshift()</code></td><td>Adiciona ao início</td><td>✅ Sim</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>pop()</code></td><td>Remove último</td><td>✅ Sim</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>shift()</code></td><td>Remove primeiro</td><td>✅ Sim</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>indexOf()</code></td><td>Busca índice do elemento</td><td>❌ Não</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>splice()</code></td><td>Remove/Adiciona/Substitui</td><td>✅ Sim</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>slice()</code></td><td>Copia parte do array</td><td>❌ Não (retorna novo)</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px;"><code>join()</code></td><td>Converte para string</td><td>❌ Não (retorna string)</td></tr>
+                <tr><td style="padding: 8px;"><code>forEach()</code></td><td>Itera sobre elementos</td><td>❌ Depende do callback</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <hr>
+    <footer>
+        Baseado no material da Professora Jéssica Di Domênico - Programação II | Arrays | Explicações e exemplos práticos<br>
+        Todos os métodos apresentados com sintaxe clara e exemplos funcionais em JavaScript.
+    </footer>
+</div>
+</body>
+</html>
